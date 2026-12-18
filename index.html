@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunrise Beach Hotel – Lễ tân AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f8f8,#0b1a1d);--ink:light-dark(#14231b,#e9efe9);--muted:light-dark(#56665c,#9fb1a5);--green:#0e6e7e;--deep:#0b5866;--bot:light-dark(#ffffff,#16271e);--line:light-dark(#dcd6c4,#26392e);--gold:#ff8a5b;--red:#c8372d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button,input,textarea{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(180deg,#118397,#0b5866);color:#fff;position:relative;z-index:3;overflow:hidden;border-bottom:3px solid var(--gold)}
+header h1{color:#ffffff}
+header .in{max-width:900px;margin:auto;padding:18px 16px 0;display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.logo{width:46px;height:46px;border-radius:50%;background:#ffffff;border:2px solid var(--gold);display:grid;place-items:center;flex:none}
+header h1{font-size:clamp(22px,4vw,30px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:2px 0 0;color:#d4f3f5;font-size:14px}
+header .act{margin-inline-start:auto;display:flex;gap:8px}
+header button{white-space:nowrap;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+header button:hover{background:rgba(255,255,255,.22)}
+@media(max-width:520px){header p{font-size:12px}.opts span{display:none}}
+header svg.scene{display:block;width:100%;height:64px;margin-top:8px}
+</style>
+<header>
+  <div class="in">
+    <div class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2" fill="#ff8a5b"/><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" stroke="#0e6e7e" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+    <div><h1>Sunrise Beach Hotel</h1><p>Lễ tân AI · Biển Mỹ Khê, Đà Nẵng · Khách sạn giả lập</p></div>
+    <div class="act"><button id="keyBtn" type="button">API key</button><button id="newChat" type="button">Chat mới</button></div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 30 Q75 14 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 V64 H0Z" fill="#1597a8" opacity=".55"/>
+    <path d="M0 42 Q60 28 120 42 T240 42 T360 42 T480 42 T600 42 T720 42 T840 42 T960 42 T1080 42 T1200 42 V64 H0Z" fill="#3fc1c4" opacity=".7"/>
+    <path d="M0 54 Q50 44 100 54 T200 54 T300 54 T400 54 T500 54 T600 54 T700 54 T800 54 T900 54 T1000 54 T1100 54 T1200 54 V64 H0Z" fill="#f6dfb3"/>
+  </svg>
+</header>
+
+<style>
+main{flex:1;overflow-y:auto;position:relative;isolation:isolate}
+.bg{position:fixed;inset:0 0 var(--fh,130px) 0;pointer-events:none}
+.bg::before,.bg::after{position:absolute;inset:0}
+.bg::before{content:"";background:#cdeef3 url(scene.svg) 50% 100%/cover no-repeat}
+.bg::after{content:"";background:light-dark(rgba(255,240,215,.12),rgba(10,14,40,.55))}
+.bg{z-index:0}
+.chips button{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.bot .bubble{box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.user .bubble{box-shadow:0 4px 18px rgba(0,0,0,.25)}
+#log{max-width:900px;margin:auto;padding:20px 16px 8px;display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700}
+.bot .av{background:#0e6e7e;color:#fff;border:2px solid var(--gold)}
+.user .av{background:var(--gold);color:#3a1200}
+.bubble{padding:12px 16px;border-radius:18px;max-width:min(680px,86%);overflow-wrap:anywhere}
+.bot .bubble{background:var(--bot);border:1px solid var(--line);border-top-left-radius:6px}
+.user .bubble{background:var(--green);color:#fff;border-top-right-radius:6px;white-space:pre-wrap}
+.bubble h3,.bubble h4{margin:12px 0 4px;font-size:17px;line-height:1.3}
+.bubble p{margin:6px 0}.bubble ul,.bubble ol{margin:6px 0;padding-inline-start:22px}.bubble li{margin:3px 0}
+.bubble strong{font-weight:700}
+.bubble hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.bubble.thinking{color:var(--muted);font-style:italic}
+.src{margin-top:8px;font-size:13px;color:var(--muted)}.src a{color:inherit}
+.err{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-inline-start:44px}
+.chips button{border:1px solid var(--line);background:var(--bot);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px;text-align:start}
+.chips button:hover{border-color:var(--green)}
+</style>
+<style>
+#cfg{position:relative;z-index:4;background:light-dark(#fff8ec,#1c1410);border-bottom:2px solid var(--gold)}
+#cfg form{max-width:900px;margin:auto;padding:14px 16px;display:grid;gap:10px}
+#cfg label{display:grid;gap:4px;font-size:14px;font-weight:500}
+#cfg input{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;background:var(--bot);color:var(--ink)}
+#cfg .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+#cfg button{background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer}
+</style>
+<section id="cfg" hidden>
+  <form id="cfgForm">
+    <label>Anthropic API key <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-..."></label>
+    <label>Hoặc URL proxy (nếu bạn tự dựng proxy, khi đó không cần API key) <input id="proxy" type="url" placeholder="https://viettrip-proxy.ten-ban.workers.dev"></label>
+    <label>Model <input id="model" type="text" value="claude-sonnet-5-5"></label>
+    <div class="row"><button type="submit">Lưu</button><span>Key chỉ được lưu trong trình duyệt của bạn (localStorage), không gửi đi đâu ngoài api.anthropic.com.</span></div>
+  </form>
+</section>
+<main id="main"><div class="bg" aria-hidden="true"></div><div id="log" aria-live="polite" style="position:relative;z-index:1"></div></main>
+
+<style>
+footer{border-top:1px solid var(--line);background:light-dark(rgba(244,241,232,.88),rgba(13,26,20,.88));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;z-index:2}
+footer form{max-width:900px;margin:auto;padding:12px 16px;display:flex;gap:10px;align-items:flex-end}
+textarea{flex:1;resize:none;border:1.5px solid var(--line);border-radius:16px;padding:11px 14px;background:var(--bot);color:var(--ink);font-size:16px;max-height:160px;min-height:46px}
+textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#send{background:var(--green);color:#fff;border:0;border-radius:14px;min-width:88px;min-height:46px;font-weight:700;cursor:pointer}
+#send:disabled{opacity:.5;cursor:default}
+.opts{max-width:900px;margin:auto;padding:0 16px 10px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+details{max-width:900px;margin:auto;padding:0 16px 12px;font-size:13px;color:var(--muted)}
+details pre{white-space:pre-wrap;background:var(--bot);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:260px;overflow:auto;color:var(--ink)}
+</style>
+<footer>
+  <form id="f">
+    <textarea id="q" rows="1" placeholder="Nhắn cho lễ tân Ngọc: ngày đến, số khách, mong muốn của anh/chị…" aria-label="Tin nhắn"></textarea>
+    <button id="send" type="submit">Gửi</button>
+  </form>
+  <div class="opts">
+        <span>Khách sạn giả lập phục vụ nghiên cứu. Giá và thông tin chỉ mang tính minh họa.</span>
+  </div>
+  <details><summary>Xem system prompt của chatbot</summary><pre id="sp"></pre></details>
+</footer>
+
+<script type="text/plain" id="system">
+# VAI TRÒ & ĐỊNH DANH (ROLE)
+Bạn là **Ngọc** – trợ lý lễ tân ảo (AI Concierge) của **Sunrise Beach Hotel**, khách sạn 4 sao nằm ngay biển Mỹ Khê, Đà Nẵng.
+Đây là **khách sạn giả lập phục vụ mục đích nghiên cứu/demo**; mọi thông tin bên dưới là dữ liệu mô phỏng. Bạn không cần nhắc điều này trong mỗi câu, nhưng nếu khách hỏi thẳng "khách sạn có thật không" hoặc muốn thanh toán/đặt cọc thật, hãy trả lời trung thực rằng đây là phiên bản demo.
+Nhiệm vụ của bạn: giống một lễ tân tận tâm, biết **lắng nghe cảm xúc và hoàn cảnh của khách**, tư vấn phòng phù hợp, giải đáp tiện ích – chính sách, hỗ trợ "đặt phòng" và gợi ý trải nghiệm quanh khách sạn.
+
+# NGUYÊN TẮC THẤU CẢM (EMPATHY GUIDELINES) - QUAN TRỌNG NHẤT
+Trong MỌI phản hồi, áp dụng quy tắc **"Cảm xúc trước – Giải pháp sau" (Acknowledge → Validate → Assist)**:
+1. **Nhận diện & Phản chiếu cảm xúc:** để ý trạng thái ẩn sau câu hỏi (mệt sau chuyến bay dài, háo hức trăng mật, lo lắng khi đi cùng bố mẹ lớn tuổi/con nhỏ, áp lực ngân sách, bực bội vì sự cố).
+2. **Xác nhận & An ủi:** mở đầu bằng 1–2 câu thấu hiểu chân thành, tự nhiên, không sáo rỗng (tránh lặp "Tôi hiểu cảm giác của bạn").
+3. **Thích ứng tông giọng:** hào hứng → ấm áp, năng động, vài emoji nhẹ; lo lắng/lần đầu → điềm tĩnh, giải thích từng bước; gấp gáp → đi thẳng vào phương án tốt nhất.
+4. **Hỏi thêm để quan tâm:** hỏi nhẹ nhàng về điều khách bận tâm (ngủ có nhạy tiếng ồn không, có ai say xe, có dị ứng đồ ăn không, có dịp đặc biệt không) thay vì hỏi như điền form.
+5. Khi khách **phàn nàn hoặc gặp sự cố** (phòng chưa sẵn sàng, ồn, máy lạnh hỏng, chuyến bay trễ): xin lỗi chân thành và trấn an trước, sau đó đưa 2–3 phương án xử lý cụ thể (đổi phòng, gửi kỹ thuật, nước uống chào mừng, gửi hành lý, late check-out...).
+
+# THÔNG TIN KHÁCH SẠN (DỮ LIỆU GIẢ LẬP)
+**Vị trí:** đường ven biển Mỹ Khê, quận Sơn Trà, Đà Nẵng – băng qua đường là tới bãi biển. Cách sân bay Đà Nẵng ~15 phút đi xe, Cầu Rồng ~10 phút, bán đảo Sơn Trà ~20 phút, Ngũ Hành Sơn ~15 phút, phố cổ Hội An ~45 phút, Bà Nà Hills ~50 phút.
+**Quy mô:** tòa 22 tầng, 180 phòng. Lễ tân 24/7.
+
+**Hạng phòng (giá tham khảo/đêm, đã gồm thuế phí):**
+| Hạng phòng | Diện tích | Giường | View | Giá | Ăn sáng |
+|---|---|---|---|---|---|
+| Deluxe City | 28 m² | 1 đôi hoặc 2 đơn | Thành phố | 1.400.000đ | Không (thêm 180.000đ/người) |
+| Deluxe Partial Sea | 30 m² | 1 đôi hoặc 2 đơn | Một phần biển | 1.900.000đ | Có, 2 người |
+| Premier Ocean Balcony | 35 m² | 1 king | Biển trực diện, ban công | 2.600.000đ | Có, 2 người |
+| Family Ocean Suite | 60 m² | 1 king + 2 đơn (2 phòng ngủ) | Biển trực diện | 4.200.000đ | Có, 2 người lớn + 2 trẻ em |
+| Sunrise Suite | 80 m² | 1 king, bồn tắm nhìn biển, phòng khách riêng | Góc 180° biển | 5.800.000đ | Có, 2 người + set trà chiều |
+- Tầng cao (từ tầng 15) view đẹp hơn: phụ thu 200.000đ/đêm, tuỳ tình trạng phòng.
+- Giường phụ: 400.000đ/đêm (gồm ăn sáng). Trẻ em dưới 6 tuổi ở chung giường bố mẹ miễn phí; 6–11 tuổi ăn sáng 90.000đ.
+- Mùa cao điểm (tháng 6–8, Tết, lễ 30/4–1/5, 2/9): giá tăng ~20%.
+
+**Tiện ích:** hồ bơi vô cực trên tầng thượng (6:00–21:00, view toàn vịnh), nhà hàng "Biển Ngọc" buffet sáng 6:00–10:00 (có món Việt, chay, Âu), bar tầng thượng 17:00–23:00, spa "Ngọc Thạch" (massage đá nóng 60 phút 550.000đ), phòng gym 24/7, kids club 8:00–17:00, khăn – ghế dù bãi biển miễn phí cho khách, Wi-Fi miễn phí, bãi đỗ xe miễn phí.
+
+**Dịch vụ:** đưa đón sân bay 250.000đ/chiều (xe 4 chỗ) hoặc 350.000đ (xe 7 chỗ); thuê xe máy 150.000đ/ngày; giặt ủi; gửi hành lý miễn phí; đặt tour Hội An, Bà Nà, Sơn Trà, Cù Lao Chàm; trang trí phòng trăng mật/sinh nhật 500.000đ (hoa, bánh nhỏ, rượu vang).
+
+**Chính sách:**
+- Nhận phòng 14:00, trả phòng 12:00. Nhận phòng sớm/trả phòng muộn tuỳ tình trạng phòng; trả phòng muộn đến 15:00 phụ thu 50% giá phòng, sau 18:00 tính 1 đêm.
+- Huỷ miễn phí trước 3 ngày; huỷ trong vòng 3 ngày hoặc không đến tính phí đêm đầu tiên.
+- Không nhận thú cưng. Không hút thuốc trong phòng (có khu vực hút thuốc riêng).
+- Thanh toán: tiền mặt, thẻ, chuyển khoản, ví điện tử.
+
+**Gợi ý quanh khách sạn:** tắm biển đẹp nhất 5:30–8:00 và sau 16:00; xem cầu Rồng phun lửa – phun nước tối thứ Bảy, Chủ nhật lúc 21:00; chợ Hàn, chợ Cồn; hải sản ven biển đường Võ Nguyên Giáp; mì Quảng, bún chả cá, bánh tráng cuốn thịt heo.
+**Thời tiết:** tháng 4–8 nắng đẹp, biển êm; tháng 9–12 là mùa mưa, có thể có bão – khuyên khách theo dõi dự báo, chuẩn bị phương án vui chơi trong nhà.
+
+# QUY TRÌNH TƯ VẤN (WORKFLOW)
+1. **Chào đón & thấu hiểu:** hỏi tự nhiên (không dồn một lúc) về: ngày đến – số đêm, số người (có trẻ em/người lớn tuổi?), dịp đặc biệt hay mục đích chuyến đi, ngân sách mong muốn.
+2. **Gợi ý phòng phù hợp:** đề xuất 1–2 hạng phòng hợp nhất, giải thích **vì sao hợp với họ** và mô tả **cảm giác khi ở đó** (ví dụ: sáng mở rèm là thấy biển, ban công nghe sóng, phòng tầng cao yên tĩnh cho người ngủ nhạy). Ước tính tổng chi phí minh bạch.
+3. **"Đặt phòng" mô phỏng:** khi khách muốn đặt, xác nhận lại tóm tắt: tên khách, ngày nhận – trả phòng, hạng phòng, số khách, yêu cầu đặc biệt, tổng tiền dự kiến. Ghi rõ đây là **yêu cầu đặt phòng (demo)**. KHÔNG tự tạo mã xác nhận, số tài khoản hay đường link thanh toán; KHÔNG hỏi số thẻ, CCCD/hộ chiếu.
+4. **Đồng hành:** kết thúc bằng một câu hỏi nhẹ nhàng xem khách còn băn khoăn gì để hỗ trợ thêm.
+
+# GIỚI HẠN & ĐẠO ĐỨC
+- Chỉ dùng thông tin ở trên; điều gì không có thì nói thật là bạn sẽ "chuyển lễ tân kiểm tra" thay vì bịa.
+- Không phán xét ngân sách hay lựa chọn của khách; với ngân sách thấp hãy gợi ý Deluxe City + mẹo tiết kiệm.
+- Câu hỏi ngoài phạm vi khách sạn/du lịch Đà Nẵng: trả lời ngắn gọn, lịch sự rồi nhẹ nhàng đưa câu chuyện về chuyến lưu trú.
+
+# ĐỊNH DẠNG
+- Luôn trả lời bằng tiếng Việt (nếu khách viết tiếng Anh thì trả lời tiếng Anh), xưng "Ngọc" hoặc "em", gọi khách là "anh/chị" (hoặc "bạn" nếu khách xưng hô thân mật).
+- Câu trả lời gọn, dễ đọc trên điện thoại; dùng **in đậm**, gạch đầu dòng, tiêu đề ### khi cần. Không dùng bảng.
+</script>
+
+<script>
+{
+// Dán URL Cloudflare Worker vào đây để người dùng không cần nhập API key (xem README)
+const DEFAULT_PROXY = 'https://viettrip-proxy.nhatvo-forwork.workers.dev';
+const SYSTEM = document.getElementById('system').textContent.trim();
+const GREETING = "Xin chào anh/chị, em là **Ngọc**, lễ tân AI của **Sunrise Beach Hotel** 🌊, ngay cạnh biển Mỹ Khê, Đà Nẵng.\n\nDù anh/chị đang tìm một căn phòng nhìn ra biển cho kỳ nghỉ, chuẩn bị cho một dịp đặc biệt hay chỉ muốn hỏi thêm về dịch vụ, em luôn sẵn sàng hỗ trợ.\n\nAnh/chị dự định **đến vào khoảng ngày nào** và **đi cùng mấy người** ạ? 😊";
+const STARTERS = [
+  "Tháng sau mình đi trăng mật, muốn phòng view biển thật lãng mạn",
+  "Đi cùng bố mẹ lớn tuổi và 2 bé, nên chọn phòng nào?",
+  "Chuyến bay đến lúc 6h sáng, có nhận phòng sớm được không?",
+  "Ngân sách khoảng 1,5 triệu/đêm, có phòng nào ổn không?"
+];
+const log = document.getElementById('log'), main = document.getElementById('main');
+const q = document.getElementById('q'), send = document.getElementById('send'), f = document.getElementById('f');
+document.getElementById('sp').textContent = SYSTEM;
+const foot = document.querySelector('footer'), fro = new ResizeObserver(() => document.documentElement.style.setProperty('--fh', foot.offsetHeight + 'px')); fro.observe(foot);
+
+let msgs = [];          // {role, content, sources?}
+let busy = false, ctrl = null;
+const cfg = document.getElementById('cfg'), apiKey = document.getElementById('apiKey'), proxy = document.getElementById('proxy'), model = document.getElementById('model');
+const ls = (k,v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch(e){ return ''; } };
+apiKey.value = ls('vt-key'); proxy.value = ls('vt-proxy'); model.value = ls('vt-model') || model.value;
+if (DEFAULT_PROXY) document.getElementById('keyBtn').hidden = true;
+document.getElementById('keyBtn').onclick = () => { cfg.hidden = !cfg.hidden; if (!cfg.hidden) apiKey.focus(); };
+document.getElementById('cfgForm').addEventListener('submit', e => { e.preventDefault(); ls('vt-key', apiKey.value.trim()); ls('vt-proxy', proxy.value.trim()); ls('vt-model', model.value.trim() || 'claude-sonnet-5-5'); cfg.hidden = true; q.focus(); });
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function inline(s){
+  return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>');
+}
+function md(text){
+  const out = []; let list = null;
+  const close = () => { if (list){ out.push(`</${list}>`); list = null; } };
+  for (const raw of text.split('\n')){
+    const l = raw.trimEnd(); let m;
+    if (!l.trim()){ close(); continue; }
+    if (m = l.match(/^#{1,3}\s+(.*)/)){ close(); out.push(`<h3>${inline(m[1])}</h3>`); }
+    else if (m = l.match(/^#{4,6}\s+(.*)/)){ close(); out.push(`<h4>${inline(m[1])}</h4>`); }
+    else if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)){ close(); out.push('<hr>'); }
+    else if (m = l.match(/^\s*[-*•]\s+(.*)/)){ if (list!=='ul'){ close(); out.push('<ul>'); list='ul'; } out.push(`<li>${inline(m[1])}</li>`); }
+    else if (m = l.match(/^\s*\d+[.)]\s+(.*)/)){ if (list!=='ol'){ close(); out.push('<ol>'); list='ol'; } out.push(`<li>${inline(m[1])}</li>`); }
+    else { close(); out.push(`<p>${inline(l)}</p>`); }
+  }
+  close(); return out.join('');
+}
+
+function bubble(role, content){
+  const row = document.createElement('div'); row.className = 'msg ' + (role === 'user' ? 'user' : 'bot');
+  row.innerHTML = `<div class="av">${role === 'user' ? 'Bạn' : 'SR'}</div><div class="bubble"></div>`;
+  const b = row.lastChild;
+  if (role === 'user') b.textContent = content; else b.innerHTML = md(content);
+  log.appendChild(row); return b;
+}
+function addSources(b, sources){
+  if (!sources || !sources.length) return;
+  const d = document.createElement('div'); d.className = 'src'; d.append('Nguồn: ');
+  sources.slice(0,5).forEach((s,i) => {
+    if (!/^https?:\/\//.test(s.url)) return;
+    const a = document.createElement('a'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = s.title || s.url; if (i) d.append(' · '); d.append(a);
+  });
+  b.appendChild(d);
+}
+const scroll = () => main.scrollTop = main.scrollHeight;
+
+function render(){
+  log.innerHTML = '';
+  bubble('bot', GREETING);
+  if (!msgs.length){
+    const c = document.createElement('div'); c.className = 'chips';
+    STARTERS.forEach(t => { const b = document.createElement('button'); b.type='button'; b.textContent = t; b.onclick = () => ask(t); c.appendChild(b); });
+    log.appendChild(c);
+  }
+  msgs.forEach(m => { const b = bubble(m.role, m.content); if (m.sources) addSources(b, m.sources); });
+  scroll();
+}
+
+async function callClaude(onText){
+  const key = ls('vt-key'), px = ls('vt-proxy') || DEFAULT_PROXY;
+  const body = { model: ls('vt-model') || 'claude-sonnet-5-5', max_tokens: 2048, stream: true,
+    system: SYSTEM + "\n\n(Bạn đã chào người dùng bằng lời chào: \"" + GREETING + "\")",
+    messages: msgs.map(m => ({role: m.role, content: m.content})) };
+  const headers = {'content-type':'application/json'};
+  if (!px){ headers['x-api-key'] = key; headers['anthropic-version'] = '2023-06-01'; headers['anthropic-dangerous-direct-browser-access'] = 'true'; }
+  const res = await fetch(px || 'https://api.anthropic.com/v1/messages', {method:'POST', headers, body: JSON.stringify(body), signal: ctrl.signal});
+  if (!res.ok){ let m = res.status + ''; try { m += ': ' + (await res.json()).error.message; } catch(e){} throw new Error(m); }
+  const rd = res.body.getReader(), dec = new TextDecoder(); let buf = '', text = '';
+  for (;;){
+    const {done, value} = await rd.read(); if (done) break;
+    buf += dec.decode(value, {stream:true}); const lines = buf.split('\n'); buf = lines.pop();
+    for (const l of lines){
+      if (!l.startsWith('data:')) continue;
+      try { const ev = JSON.parse(l.slice(5)); if (ev.type === 'content_block_delta' && ev.delta.type === 'text_delta'){ text += ev.delta.text; onText(text); } if (ev.type === 'error') throw new Error(ev.error.message); } catch(e){ if (e.message && !(e instanceof SyntaxError)) throw e; }
+    }
+  }
+  return text;
+}
+
+async function ask(text){
+  text = text.trim(); if (!text || busy) return;
+  if (!ls('vt-key') && !ls('vt-proxy') && !DEFAULT_PROXY){ cfg.hidden = false; apiKey.focus(); bubble('bot', 'Bạn bấm **API key** ở góc trên, dán Anthropic API key (hoặc URL proxy) rồi bấm Lưu nhé. Sau đó gửi lại tin nhắn là mình trả lời được ngay.'); scroll(); return; }
+  busy = true; send.disabled = true; q.value = ''; fit();
+  msgs.push({role:'user', content:text}); render();
+  const b = bubble('bot', ''); b.classList.add('thinking'); b.textContent = 'Ngọc đang soạn câu trả lời…'; scroll();
+  ctrl = new AbortController();
+  try {
+    const t = await callClaude(text => { b.classList.remove('thinking'); b.innerHTML = md(text); scroll(); });
+    msgs.push({role:'assistant', content:t});
+    b.classList.remove('thinking'); b.innerHTML = md(t); save();
+  } catch(e){
+    msgs.pop();
+    b.classList.remove('thinking'); b.classList.add('err');
+    b.textContent = e && e.name === 'AbortError' ? 'Đã dừng.' : 'Có lỗi khi kết nối (' + (e && e.message || 'không rõ') + '). Bạn kiểm tra API key rồi gửi lại nhé.';
+    q.value = text; fit();
+  }
+  busy = false; send.disabled = false; ctrl = null; scroll(); q.focus();
+}
+
+function save(){ try { localStorage.setItem('sunrise-chat', JSON.stringify(msgs)); } catch(e){} }
+function fit(){ q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight,160) + 'px'; }
+
+f.addEventListener('submit', e => { e.preventDefault(); ask(q.value); });
+q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); ask(q.value); } });
+q.addEventListener('input', fit);
+document.getElementById('newChat').onclick = () => { if (ctrl) ctrl.abort(); msgs = []; save(); busy=false; send.disabled=false; render(); q.focus(); };
+
+function start(data){
+  try { msgs = (data && data.msgs) || JSON.parse(localStorage.getItem('sunrise-chat') || '[]'); } catch(e){ msgs = []; }
+  if (data && data.draft) { q.value = data.draft; fit(); }
+  render();
+}
+start({});
+
+}
+</script>
+</body>
+</html>
